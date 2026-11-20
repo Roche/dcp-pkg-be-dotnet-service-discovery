@@ -51,11 +51,17 @@ namespace OpenDCP.Framework.ServiceDiscovery.Services
                     }
                 }).ToList();
 
-            if (health == null) return candidates;
+            if (health == null)
+            {
+                return candidates
+                    .GroupBy(x => x.ServiceName, StringComparer.OrdinalIgnoreCase)
+                    .Select(g => g.First())
+                    .ToList();
+            }
 
             var healthyIds = new HashSet<string>();
 
-            foreach (var serviceName in candidates.Select(x => x.ServiceName).Distinct())
+            foreach (var serviceName in candidates.Select(x => x.ServiceName))
             {
                 var healthResult = await _consulClient.Health.Service(
                     serviceName,
@@ -72,6 +78,8 @@ namespace OpenDCP.Framework.ServiceDiscovery.Services
 
             return candidates
                 .Where(x => health == true ? healthyIds.Contains(x.Id) : !healthyIds.Contains(x.Id))
+                .GroupBy(x => x.ServiceName, StringComparer.OrdinalIgnoreCase)
+                .Select(g => g.First())
                 .ToList();
         }
 
