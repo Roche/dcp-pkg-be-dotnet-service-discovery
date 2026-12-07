@@ -4,12 +4,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using OpenDCP.Framework.ServiceDiscovery.Interfaces;
+using OpenDCP.Framework.ServiceDiscovery.Models;
 using System;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using OpenDCP.Framework.ServiceDiscovery.Interfaces;
-using OpenDCP.Framework.ServiceDiscovery.Models;
 
 namespace OpenDCP.Framework.ServiceDiscovery.Services
 {

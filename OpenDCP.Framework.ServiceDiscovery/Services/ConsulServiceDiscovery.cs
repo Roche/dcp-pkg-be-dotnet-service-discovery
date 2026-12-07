@@ -47,7 +47,11 @@ namespace OpenDCP.Framework.ServiceDiscovery.Services
                         CalculationNodeLibraries = DeserializeOrDefault<string>(x.Meta, "CalculationNodeLibraries"),
                         ModuleName = x.Meta.ContainsKey("ModuleName") ? x.Meta["ModuleName"] : null,
                         DataTypes = DeserializeOrDefault<ModuleDataTypeConfigurationDTO>(x.Meta, "DataTypes"),
-                        Resources = DeserializeOrDefault<ModuleResourceDTO>(x.Meta, "Resources")
+                        Resources = DeserializeOrDefault<ModuleResourceDTO>(x.Meta, "Resources"),
+                        IsGlobal = x.Meta != null
+                               && x.Meta.TryGetValue("IsGlobal", out var isGlobalValue)
+                               && bool.TryParse(isGlobalValue, out var isGlobal)
+                               && isGlobal,
                     }
                 }).ToList();
 
